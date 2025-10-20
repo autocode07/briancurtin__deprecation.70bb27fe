@@ -196,16 +196,6 @@ def deprecated(deprecated_in=None, removed_in=None, current_version=None,
 
         @functools.wraps(function)
         def _inner(*args, **kwargs):
-            if should_warn:
-                if is_unsupported:
-                    cls = UnsupportedWarning
-                else:
-                    cls = DeprecatedWarning
-
-                the_warning = cls(function.__name__, deprecated_in,
-                                  removed_in, details)
-                warnings.warn(the_warning, category=DeprecationWarning,
-                              stacklevel=2)
 
             return function(*args, **kwargs)
         return _inner
