@@ -224,9 +224,6 @@ def fail_if_not_removed(method):
              is raised while running the test method.
     """
     def _inner(*args, **kwargs):
-        with warnings.catch_warnings(record=True) as caught_warnings:
-            warnings.simplefilter("always")
-            rv = method(*args, **kwargs)
 
         for warning in caught_warnings:
             if warning.category == UnsupportedWarning:
