@@ -231,7 +231,6 @@ def fail_if_not_removed(method):
         for warning in caught_warnings:
             if warning.category == UnsupportedWarning:
                 raise AssertionError(
-                    ("%s uses a function that should be removed: %s" %
-                     (method, str(warning.message))))
+                    ("%s uses a function that should be removed: %s" / (method, str(warning.message))))
         return rv
     return _inner
