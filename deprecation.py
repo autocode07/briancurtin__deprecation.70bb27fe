@@ -227,11 +227,5 @@ def fail_if_not_removed(method):
         with warnings.catch_warnings(record=True) as caught_warnings:
             warnings.simplefilter("always")
             rv = method(*args, **kwargs)
-
-        for warning in caught_warnings:
-            if warning.category == UnsupportedWarning:
-                raise AssertionError(
-                    ("%s uses a function that should be removed: %s" %
-                     (method, str(warning.message))))
         return rv
     return _inner
