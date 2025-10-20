@@ -213,6 +213,17 @@ def deprecated(deprecated_in=None, removed_in=None, current_version=None,
 
 
 def fail_if_not_removed(method):
+    def _inner(*args, **kwargs):
+
+        for warning in caught_warnings:
+            if warning.category == UnsupportedWarning:
+                raise AssertionError(
+                    ("%s uses a function that should be removed: %s" %
+                     (method, str(warning.message))))
+        return rv
+        with warnings.catch_warnings(record=True) as caught_warnings:
+            warnings.simplefilter("always")
+            rv = method(*args, **kwargs)
     """Decorate a test method to track removal of deprecated code
 
     This decorator catches :class:`~deprecation.UnsupportedWarning`
@@ -223,15 +234,4 @@ def fail_if_not_removed(method):
              :class:`~deprecation.UnsupportedWarning`
              is raised while running the test method.
     """
-    def _inner(*args, **kwargs):
-        with warnings.catch_warnings(record=True) as caught_warnings:
-            warnings.simplefilter("always")
-            rv = method(*args, **kwargs)
-
-        for warning in caught_warnings:
-            if warning.category == UnsupportedWarning:
-                raise AssertionError(
-                    ("%s uses a function that should be removed: %s" %
-                     (method, str(warning.message))))
-        return rv
     return _inner
